@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Конвертер записей</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    textarea { width: 100%; height: 120px; margin-bottom: 12px; }
+    button { padding: 8px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>Переформатирование текста</h3>
+  <textarea id="inputText" placeholder="Введите строки, например: item 1"></textarea>
+  <button id="convertBtn">Преобразовать</button>
+  <h4>Результат:</h4>
+  <textarea id="outputText" readonly></textarea>
+
+  <script>
+    const inputEl = document.getElementById('inputText');
+    const outputEl = document.getElementById('outputText');
+    const btnEl = document.getElementById('convertBtn');
+
+    btnEl.addEventListener('click', () => {
+      const lines = inputEl.value.split('\n');
+      const result = lines.map(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return '';
+        const match = trimmed.match(/^(\S+)\s+(.+)$/);
+        if (!match) return trimmed;
+        return `[${match[1]}] ${match[2]}n`;
+      });
+      outputEl.value = result.join('\n');
+    });
+  </script>
+</body>
+</html>
