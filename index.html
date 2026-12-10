@@ -2,17 +2,20 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Конвертер записей</title>
+  <title>Конвертер CatWar</title>
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
-    textarea { width: 100%; height: 120px; margin-bottom: 12px; }
-    button { padding: 8px 16px; cursor: pointer; }
+    textarea { width: 100%; height: 140px; margin-bottom: 12px; box-sizing: border-box; }
+    button { padding: 8px 16px; cursor: pointer; margin-right: 8px; }
   </style>
 </head>
 <body>
-  <h3>Переформатирование текста</h3>
-  <textarea id="inputText" placeholder="Введите строки, например: item 1"></textarea>
-  <button id="convertBtn">Преобразовать</button>
+  <h3>Конвертер записей</h3>
+  <textarea id="inputText" placeholder="Вставьте строки вида: 12345 1"></textarea>
+  <div>
+    <button id="convertBtn">Преобразовать</button>
+    <button id="copyBtn">Скопировать результат</button>
+  </div>
   <h4>Результат:</h4>
   <textarea id="outputText" readonly></textarea>
 
@@ -20,17 +23,25 @@
     const inputEl = document.getElementById('inputText');
     const outputEl = document.getElementById('outputText');
     const btnEl = document.getElementById('convertBtn');
+    const copyBtn = document.getElementById('copyBtn');
 
     btnEl.addEventListener('click', () => {
       const lines = inputEl.value.split('\n');
       const result = lines.map(line => {
         const trimmed = line.trim();
         if (!trimmed) return '';
+        // Делит строку на первую часть до пробела (linkID) и остаток (n)
         const match = trimmed.match(/^(\S+)\s+(.+)$/);
         if (!match) return trimmed;
-        return `[${match[1]}] ${match[2]}n`;
+        return `[${match[1]}] ${match[2]}0`;
       });
       outputEl.value = result.join('\n');
+    });
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(outputEl.value);
+      copyBtn.textContent = 'Скопировано!';
+      setTimeout(() => copyBtn.textContent = 'Скопировать результат', 1500);
     });
   </script>
 </body>
