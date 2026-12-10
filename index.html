@@ -9,32 +9,31 @@
 <!-- 2 шрифтик Montserrat Alternates -->
   <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
 
-  <title>Конвертер хвоинок для зама ХТшек!</title>
+  <title>Конвертер + частотник хвоинок для зама ХТшек!</title>
      <!-- Стиль названия и тд -->
   <style>
     body { font-family: 'Unbounded', sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; background-color: #D5B0B0; color: #1A1D46;}
     textarea { font-family: 'Unbounded', sans-serif; width: 100%; height: 140px; margin-bottom: 12px; border-radius: 20px; box-sizing: border-box; background-color: #F4F0EB; color: #3B3B5E; padding: 10px; resize: vertical; }
     button { font-family: 'Montserrat Alternates', sans-serif; padding: 10px 16px; border-radius: 10px; cursor: pointer; margin-right: 8px; font-weight: 600; background-color: #3B3B5E; color: #F4F0EB; border-color: #1A1D46; }
     /* Когда наводим мышку — кнопка чуть приподнимается и меняет цвет */
-button:hover {
+    button:hover {
   background-color: #463a5c; /* Сделайте оттенок чуть светлее или темнее исходного */
-  transform: translateY(-2px); /* Сдвиг вверх на 2 пикселя */}
+  transform: translateY(-1px); /* Сдвиг вверх на 2 пикселя */}
 /* Когда нажимаем - кнопка вдавливается вниз */
-button:active {
-  transform: translateY(2px); /* Сдвиг вниз */
-  box-shadow: none;           /* Убираем нижнюю тень в момент нажатия */}
+    button:active {
+  transform: translateY(1px); /* Сдвиг вниз */
+  box-shadow: 10cm;           /* Убираем нижнюю тень в момент нажатия */}
     hr { border: none; height: 2px; margin-bottom: 20px; background-color: #3B3B5E; }
  </style>
 </head>
 <body>
   <center><img src="https://raw.githubusercontent.com/soyaro4ka/NERD-/refs/heads/main/site/cattttttttttt.jpg"; style="border: #1A1D46 solid; border-radius: 20px;" /></center>
 
-  <p><h2><img src="https://64.media.tumblr.com/25461251db2f6f32c1fcae82205ddd64/4d7d459449cf0bd5-e4/s75x75_c1/d8903fb743add8de72fd3ea434439ca47dd9483b.gifv">
-     Конвертер <u>линков</u> и <u>хвоинок</u></h2>
+  <p><center><h2><img src="https://64.media.tumblr.com/25461251db2f6f32c1fcae82205ddd64/4d7d459449cf0bd5-e4/s75x75_c1/d8903fb743add8de72fd3ea434439ca47dd9483b.gifv">
+     Конвертер и Частотник <u>линков</u> и <u>хвоинок</u> [ ! ]</h2></center>
     <hr>
-  <textarea id="inputText" placeholder="Вставьте строки вида:
-  link12345 1
-  link54321 3"></textarea>
+  <textarea id="inputText" placeholder="Вставьте строки вида: [link12345] [link54321]
+      (можно через запятую либо без нее)."></textarea>
   <div>
     <button id="convertBtn">Преобразовать O.O</button>
   </div>
@@ -49,7 +48,9 @@ button:active {
   <text>
     <p><center>
       <img src="https://64.media.tumblr.com/1e6b8eea9b7c94a46a28c96edd9e854a/70ec522aefdf64a1-03/s75x75_c1/ad424c0e25101dc036515cafca6c6595a889dafe.gifv">
-      <p><h3>Автор: <a href="https://catwar.su/cat1451877"; style="color: #424569; text-decorations: none;">Бентомаар</a href> [1451877]</h3><p><h4>По всем вопросам и если сайт не работает.</h4>
+
+      <p>Автор: <a href="https://catwar.su/cat1451877"; style="color: #424569; text-decorations: none;"><b>Бентомаар</b></a> [1451877]<br>→ <a href="https://vk.ru/w0rnlolita"; style="color: #424569";>VK</a>, <a href="https://t.me/lolita_pussycat"; style="color: #424569";>TG</a> ←
+        <p style="font-family: Montserrat Alternates;"><i>По всем вопросам, нашли баг <br>и если сайт работает неверно 🐇🐇</i>
     
     </center>
   </text>
@@ -60,16 +61,20 @@ button:active {
     const copyBtn = document.getElementById('copyBtn');
 
     btnEl.addEventListener('click', () => {
-      const lines = inputEl.value.split('\n');
-      const result = lines.map(line => {
-        const trimmed = line.trim();
-        if (!trimmed) return '';
-        // Делит строку на первую часть до пробела (linkID) и остаток (n)
-        const match = trimmed.match(/^(\S+)\s+(.+)$/);
-        if (!match) return trimmed;
-        return `[${match[1]}] ${match[2]}0`;
-      });
-      outputEl.value = result.join('\n');
+      // Находим все линки в тексте: link123, [link123], через запятую, пробел или с новой строки
+      const links = inputEl.value.match(/link\d+/gi) || [];
+
+      // Считаем, сколько раз встречается каждый линк
+      const counts = new Map();
+      for (const l of links) {
+        counts.set(l, (counts.get(l) || 0) + 1);
+      }
+
+      // Сортируем: сначала те, что встречаются чаще
+      const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+
+      // Формат: [linkID] n0
+      outputEl.value = sorted.map(([id, n]) => `[${id}] ${n}0`).join('\n');
     });
 
     copyBtn.addEventListener('click', () => {
