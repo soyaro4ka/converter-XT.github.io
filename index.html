@@ -2,23 +2,56 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 1 шрифтик Unboubded-->
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+<!-- 2 шрифтик Montserrat Alternates -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+
   <title>Конвертер хвоинок для зама ХТшек!</title>
+     <!-- Стиль названия и тд -->
   <style>
-    body { unbounded: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
-    textarea { width: 100%; height: 140px; margin-bottom: 12px; box-sizing: border-box; }
-    button { padding: 8px 16px; cursor: pointer; margin-right: 8px; }
-  </style>
+    body { font-family: 'Unbounded', sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; background-color: #D5B0B0; color: #1A1D46;}
+    textarea { font-family: 'Unbounded', sans-serif; width: 100%; height: 140px; margin-bottom: 12px; border-radius: 20px; box-sizing: border-box; background-color: #F4F0EB; color: #3B3B5E; padding: 10px; resize: vertical; }
+    button { font-family: 'Montserrat Alternates', sans-serif; padding: 10px 16px; border-radius: 10px; cursor: pointer; margin-right: 8px; font-weight: 600; background-color: #3B3B5E; color: #F4F0EB; border-color: #1A1D46; }
+    /* Когда наводим мышку — кнопка чуть приподнимается и меняет цвет */
+button:hover {
+  background-color: #463a5c; /* Сделайте оттенок чуть светлее или темнее исходного */
+  transform: translateY(-2px); /* Сдвиг вверх на 2 пикселя */}
+/* Когда нажимаем - кнопка вдавливается вниз */
+button:active {
+  transform: translateY(2px); /* Сдвиг вниз */
+  box-shadow: none;           /* Убираем нижнюю тень в момент нажатия */}
+    hr { border: none; height: 2px; margin-bottom: 20px; background-color: #3B3B5E; }
+ </style>
 </head>
 <body>
-  <h3>Конвертер линков и хвоинок</h3>
-  <textarea id="inputText" placeholder="Вставьте строки вида: link12345 1"></textarea>
+  <h2><img src="https://64.media.tumblr.com/d1f4d69efaa9de5bb094165bffeda57d/d9653574d0d826b7-22/s75x75_c1/50175fd53bc5f2c573a0a3673c56af7e5faf39c6.gifv">
+     Конвертер <u>линков</u> и <u>хвоинок</u></h2>
+    <hr>
+  <textarea id="inputText" placeholder="Вставьте строки вида:
+  link12345 1
+  link54321 3"></textarea>
   <div>
-    <button id="convertBtn">Преобразовать</button>
-    <button id="copyBtn">Скопировать получившийся результат</button>
+    <button id="convertBtn">Преобразовать O.O</button>
   </div>
-  <h4>Результат:</h4>
+  <h3><img src="https://64.media.tumblr.com/cca3fc85a13cf0908ff7a66985e707d7/e0b99eff7c4cc6e5-eb/s75x75_c1/12d6c896d405788471af4550511e6ff37d38b811.gifv">
+     <u>Результат:</u></h3>
+  <hr>
   <textarea id="outputText" readonly></textarea>
-
+  <div>
+    <button id="copyBtn">Скопировать результат</button>
+  </div>
+  <text>
+    <p><center>
+      <img src="https://64.media.tumblr.com/1e6b8eea9b7c94a46a28c96edd9e854a/70ec522aefdf64a1-03/s75x75_c1/ad424c0e25101dc036515cafca6c6595a889dafe.gifv">
+      <p><b>Автор</b>: <a href="https://catwar.su/cat1451877"; style="color: #424569; text-decorations: none;">Бентомаар</a href> [<b>1451877</b>]
+    
+      <p><img src="https://raw.githubusercontent.com/soyaro4ka/NERD-/refs/heads/main/site/cattttttttttt.jpg"; style="border: #1A1D46 solid; border-radius: 20px;" />
+    
+    </center>
+  </text>
   <script>
     const inputEl = document.getElementById('inputText');
     const outputEl = document.getElementById('outputText');
@@ -40,7 +73,7 @@
 
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(outputEl.value);
-      copyBtn.textContent = 'Скопировано!';
+      copyBtn.textContent = 'Скопировано! ^o^';
       setTimeout(() => copyBtn.textContent = 'Скопировать результат', 1500);
     });
   </script>
